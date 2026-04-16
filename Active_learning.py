@@ -310,3 +310,6 @@ def main() -> None:
     )
 
     print(f"Results saved to: {output_dir}")
+
+if __name__ == "__main__":
+    main()
