@@ -16,11 +16,11 @@ from sklearn.ensemble import GradientBoostingRegressor
 
 @dataclass
 class Config:
-    project_root: Path = Path(__file__).resolve().parents[1]
-    input_excel: str = "Data.xlsx"
+    project_root: Path = Path(__file__).resolve().parent
+    input_excel: str = "DATA.xlsx"
 
     # Set the target column name here.
-    # It must be one of the six X_Target columns from columns 32-37 in Data.xlsx.
+    # It must be one of the six X_Target columns from columns 32-37 in DATA.xlsx.
     target_column: str = "X_Ec"
 
     top_features_n: int = 8
@@ -116,8 +116,7 @@ def make_output_dir(project_root: Path) -> Path:
 
 
 def load_training_data(project_root: Path, excel_file: str, target_column: str) -> tuple[pd.DataFrame, list[str]]:
-    data_dir = project_root / "data_ml"
-    excel_path = data_dir / excel_file
+    excel_path = project_root / excel_file
     pkl_path = excel_path.with_suffix(excel_path.suffix + ".pkl")
 
     if pkl_path.exists():
@@ -310,6 +309,9 @@ def main() -> None:
     )
 
     print(f"Results saved to: {output_dir}")
+
+if __name__ == "__main__":
+    main()
 
 if __name__ == "__main__":
     main()
